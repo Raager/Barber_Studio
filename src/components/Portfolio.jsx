@@ -1,5 +1,12 @@
 import { motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
+import classicPomp from "../assets/classic-pomp.jpg";
+import waveTexture from "../assets/wave-texture.webp";
+import beardMaster from "../assets/beard-master.jpg";
+import skinFade from "../assets/skin-fade.webp";
+import frenchBob from "../assets/french-bob.webp";
+import contur from "../assets/contur.jpg";
+import { s } from "framer-motion/client";
 
 // Abstract art placeholders representing barbershop work with gradient-based visuals
 const portfolioItems = [
@@ -10,7 +17,7 @@ const portfolioItems = [
     featured: true,
     gradient: "linear-gradient(135deg, #1a1a2e 0%, #16213e 40%, #0f3460 100%)",
     accent: "#C9A84C",
-    img: "../src/assets/classic-pomp.jpg",
+    img: classicPomp,
   },
   {
     id: 2,
@@ -18,7 +25,7 @@ const portfolioItems = [
     cat: "УКЛАДКА",
     gradient: "linear-gradient(135deg, #2d1b00 0%, #4a2e00 50%, #1a0f00 100%)",
     accent: "#E8C97A",
-    img: "../src/assets/wave-texture.webp",
+    img: waveTexture,
   },
   {
     id: 3,
@@ -26,7 +33,7 @@ const portfolioItems = [
     cat: "БОРОДА",
     gradient: "linear-gradient(135deg, #0d0d0d 0%, #1a1a1a 50%, #111 100%)",
     accent: "#C9A84C",
-    img: "../src/assets/beard-master.jpg",
+    img: beardMaster,
   },
   {
     id: 4,
@@ -34,7 +41,7 @@ const portfolioItems = [
     cat: "ФЕЙД",
     gradient: "linear-gradient(135deg, #1a0a00 0%, #2d1500 60%, #0d0700 100%)",
     accent: "#E8C97A",
-    img: "../src/assets/skin-fade.webp",
+    img: skinFade,
   },
   {
     id: 5,
@@ -43,7 +50,7 @@ const portfolioItems = [
     featured: true,
     gradient: "linear-gradient(135deg, #0a0a1a 0%, #1a1a3e 50%, #0d0d2d 100%)",
     accent: "#C9A84C",
-    img: "../src/assets/french-bob.webp",
+    img: frenchBob,
   },
   {
     id: 6,
@@ -51,7 +58,7 @@ const portfolioItems = [
     cat: "ОФОРМЛЕННЯ",
     gradient: "linear-gradient(135deg, #1a0d00 0%, #331a00 50%, #1a0d00 100%)",
     accent: "#E8C97A",
-    img: "../src/assets/contur.jpg",
+    img: contur,
   },
 ];
 
