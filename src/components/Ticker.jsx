@@ -1,18 +1,14 @@
-export default function Ticker() {
-  const items = ['ПРЕМІУМ СТРИЖКИ', 'БОРОДООБРОБКА', 'СТИЛЬНІ ТРАНСФОРМАЦІЇ', 'ФАРБУВАННЯ', 'АВТОРСЬКИЙ ПІДХІД', 'EXCLUSIVE CUTS', 'LUXURY GROOMING'];
-  const doubled = [...items, ...items];
+const ITEMS = ['ПРЕМІУМ СТРИЖКИ','BEARD GROOMING','ФАРБУВАННЯ','LUXURY STYLING','АВТОРСЬКИЙ ПІДХІД','EXCLUSIVE CUTS','WEDDING STYLING'];
+const doubled = [...ITEMS, ...ITEMS];
 
+export default function Ticker() {
   return (
-    <div className="relative overflow-hidden py-5" style={{ borderTop: '1px solid rgba(201,168,76,0.08)', borderBottom: '1px solid rgba(201,168,76,0.08)', background: 'rgba(201,168,76,0.02)' }}>
-      <div className="ticker flex gap-12" style={{ width: 'max-content' }}>
+    <div style={{ overflow:'hidden', borderTop:'1px solid rgba(201,168,76,0.07)', borderBottom:'1px solid rgba(201,168,76,0.07)', background:'rgba(201,168,76,0.015)', padding:'12px 0' }} aria-hidden="true">
+      <div className="ticker" style={{ display:'flex', gap:36, width:'max-content' }}>
         {doubled.map((item, i) => (
-          <div key={i} className="flex items-center gap-12 whitespace-nowrap">
-            <span style={{ fontFamily: 'Manrope', fontSize: '11px', letterSpacing: '0.35em', color: 'rgba(154,149,137,0.6)', fontWeight: 500 }}>
-              {item}
-            </span>
-            <svg width="6" height="6" viewBox="0 0 6 6">
-              <circle cx="3" cy="3" r="2.5" fill="#C9A84C" opacity="0.5" />
-            </svg>
+          <div key={i} style={{ display:'flex', alignItems:'center', gap:36, whiteSpace:'nowrap' }}>
+            <span style={{ fontFamily:'Manrope,sans-serif', fontSize:10, letterSpacing:'0.35em', color:'rgba(154,149,137,0.55)', fontWeight:500 }}>{item}</span>
+            <span style={{ color:'#C9A84C', opacity:0.35, fontSize:6 }}>●</span>
           </div>
         ))}
       </div>

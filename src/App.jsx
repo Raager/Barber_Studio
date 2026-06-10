@@ -1,16 +1,18 @@
-import { useState } from 'react';
+import { useState, lazy, Suspense } from 'react';
 import Cursor from './components/Cursor';
 import Loader from './components/Loader';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Ticker from './components/Ticker';
-import Portfolio from './components/Portfolio';
-import Services from './components/Services';
-import About from './components/About';
-import Testimonials from './components/Testimonials';
-import Pricing from './components/Pricing';
-import Contact from './components/Contact';
-import Footer from './components/Footer';
+
+// Lazy-load below-fold sections
+const Portfolio    = lazy(() => import('./components/Portfolio'));
+const Services     = lazy(() => import('./components/Services'));
+const About        = lazy(() => import('./components/About'));
+const Testimonials = lazy(() => import('./components/Testimonials'));
+const Pricing      = lazy(() => import('./components/Pricing'));
+const Contact      = lazy(() => import('./components/Contact'));
+const Footer       = lazy(() => import('./components/Footer'));
 
 export default function App() {
   const [loaded, setLoaded] = useState(false);
@@ -20,20 +22,24 @@ export default function App() {
       <Cursor />
       <Loader onComplete={() => setLoaded(true)} />
       {loaded && (
-        <div style={{ opacity: 1 }}>
+        <>
           <Navbar />
           <main>
             <Hero />
             <Ticker />
-            <Portfolio />
-            <Services />
-            <About />
-            <Testimonials />
-            <Pricing />
-            <Contact />
+            <Suspense fallback={null}>
+              <Portfolio />
+              <Services />
+              <About />
+              <Testimonials />
+              <Pricing />
+              <Contact />
+            </Suspense>
           </main>
-          <Footer />
-        </div>
+          <Suspense fallback={null}>
+            <Footer />
+          </Suspense>
+        </>
       )}
     </>
   );
